@@ -1,0 +1,48 @@
+
+╔══════════════════════════════════════════════════════════════╗
+║         AI WORKFLOW AGENCY — CLIENT SETUP SUMMARY           ║
+╚══════════════════════════════════════════════════════════════╝
+
+Generated: 14 April 2026 at 09:05
+
+CLIENT DETAILS
+──────────────────────────────────────────────────────────────
+  Business Name : bright home services
+  Industry      : home cleaning
+  Phone         : 0770 46081
+  Email         : hello@homebrightservices.com
+  Reply Tone    : Professional
+
+SERVICES CONFIGURED
+──────────────────────────────────────────────────────────────
+  • end of tenancy deep clean
+  • weekly and fortnightly cleans
+  • commercial and office cleaning
+
+Offers / Guarantees:
+  free obligation quotes
+
+FILES IN THIS FOLDER
+──────────────────────────────────────────────────────────────
+  draft_replies.py     ← Run this script to process leads
+  welcome_summary.txt  ← This file
+
+HOW TO USE YOUR SCRIPT
+──────────────────────────────────────────────────────────────
+  1. Copy your leads.csv into this folder.
+     (Required columns: name, email, phone, enquiry)
+
+  2. Open a terminal in this folder and run:
+        python draft_replies.py
+
+  3. The AI will draft a personalised reply for each lead and
+     save the results to replies.csv in this same folder.
+
+ENVIRONMENT VARIABLE NEEDED
+──────────────────────────────────────────────────────────────
+  Windows:   set ANTHROPIC_API_KEY=your-key-here
+  Mac/Linux: export ANTHROPIC_API_KEY=your-key-here
+
+──────────────────────────────────────────────────────────────
+  Questions? Contact your AI Workflow Agency account manager.
+──────────────────────────────────────────────────────────────

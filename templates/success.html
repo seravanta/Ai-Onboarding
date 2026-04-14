@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Setup Complete — AI Workflow Agency</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #EEF0F6;
+      min-height: 100vh;
+      padding: 48px 20px 64px;
+      color: #111827;
+    }
+
+    .container { max-width: 620px; margin: 0 auto; }
+
+    /* ── Hero ──────────────────────────────────────── */
+    .hero {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .check-circle {
+      width: 72px;
+      height: 72px;
+      background: #DCFCE7;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 32px;
+    }
+
+    .agency-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #4F46E5;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 100px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #111827;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      font-size: 15px;
+      color: #6B7280;
+    }
+
+    /* ── Card ──────────────────────────────────────── */
+    .card {
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06), 0 8px 32px rgba(0,0,0,0.07);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .card-section {
+      padding: 28px 36px;
+      border-bottom: 1px solid #F3F4F6;
+    }
+
+    .card-section:last-child { border-bottom: none; }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #9CA3AF;
+      margin-bottom: 14px;
+    }
+
+    /* ── Summary Table ─────────────────────────────── */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 10px 16px;
+    }
+
+    .summary-key {
+      font-size: 13px;
+      color: #6B7280;
+      font-weight: 500;
+      padding-top: 1px;
+    }
+
+    .summary-val {
+      font-size: 13px;
+      color: #111827;
+      font-weight: 500;
+    }
+
+    /* ── Tone Badge ────────────────────────────────── */
+    .tone-badge {
+      display: inline-block;
+      background: #EEF2FF;
+      color: #4F46E5;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+
+    /* ── Services ──────────────────────────────────── */
+    .services-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .service-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: #374151;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4F46E5;
+      flex-shrink: 0;
+      margin-top: 5px;
+    }
+
+    /* ── Files Created ─────────────────────────────── */
+    .file-tree {
+      font-size: 13px;
+      color: #374151;
+      line-height: 2;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+    }
+
+    .folder-line { color: #4F46E5; font-weight: 600; }
+    .file-line   { color: #374151; padding-left: 20px; }
+    .file-tag {
+      display: inline-block;
+      background: #F3F4F6;
+      color: #6B7280;
+      font-size: 10px;
+      padding: 1px 7px;
+      border-radius: 4px;
+      margin-left: 8px;
+      font-family: inherit;
+    }
+
+    /* ── Next Steps ────────────────────────────────── */
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .step {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      width: 26px;
+      height: 26px;
+      background: #EEF2FF;
+      color: #4F46E5;
+      border-radius: 50%;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .step-text {
+      font-size: 13px;
+      color: #374151;
+      line-height: 1.6;
+    }
+
+    .step-text code {
+      background: #F3F4F6;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      color: #4F46E5;
+    }
+
+    /* ── Back Button ───────────────────────────────── */
+    .back-btn {
+      display: block;
+      width: 100%;
+      padding: 14px 24px;
+      background: white;
+      color: #4F46E5;
+      border: 2px solid #E0E7FF;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      transition: background 0.18s, border-color 0.18s;
+    }
+
+    .back-btn:hover {
+      background: #EEF2FF;
+      border-color: #A5B4FC;
+    }
+
+    .page-footer {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 12px;
+      color: #9CA3AF;
+    }
+
+    @media (max-width: 480px) {
+      .card-section { padding: 22px 20px; }
+      .summary-grid { grid-template-columns: 1fr; gap: 6px; }
+      .summary-key { color: #9CA3AF; font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Hero -->
+    <div class="hero">
+      <div class="check-circle">✅</div>
+      <div class="agency-badge">⚡ AI Workflow Agency</div>
+      <h1>Setup Complete</h1>
+      <p>{{ business_name }} is ready to go.</p>
+    </div>
+
+    <!-- Summary Card -->
+    <div class="card">
+
+      <!-- Client Summary -->
+      <div class="card-section">
+        <div class="section-label">Client Summary</div>
+        <div class="summary-grid">
+          <span class="summary-key">Business</span>
+          <span class="summary-val">{{ business_name }}</span>
+
+          <span class="summary-key">Industry</span>
+          <span class="summary-val">{{ industry }}</span>
+
+          <span class="summary-key">Tone</span>
+          <span class="summary-val">
+            <span class="tone-badge">{{ tone | capitalize }}</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Services -->
+      <div class="card-section">
+        <div class="section-label">Configured Services</div>
+        <div class="services-list">
+          {% for service in services %}
+          <div class="service-item">
+            <div class="dot"></div>
+            <span>{{ service }}</span>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Files Created -->
+      <div class="card-section">
+        <div class="section-label">Files Created</div>
+        <div class="file-tree">
+          <div class="folder-line">📁 clients/{{ folder_name }}/</div>
+          {% for fname in files %}
+          <div class="file-line">
+            ├── {{ fname }}
+            {% if fname == 'draft_replies.py' %}
+            <span class="file-tag">run this</span>
+            {% elif fname == 'welcome_summary.txt' %}
+            <span class="file-tag">reference</span>
+            {% endif %}
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Next Steps -->
+      <div class="card-section">
+        <div class="section-label">What To Do Next</div>
+        <div class="steps-list">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-text">
+              Copy the client's <code>leads.csv</code> file into their folder
+              <code>clients/{{ folder_name }}/</code><br>
+              (columns needed: <code>name, email, phone, enquiry</code>)
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-text">
+              Make sure the <code>ANTHROPIC_API_KEY</code> environment variable is set,
+              then open a terminal in the client's folder and run:<br>
+              <code>python draft_replies.py</code>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-text">
+              The AI will draft a personalised reply for each lead and save
+              everything to <code>replies.csv</code> in the same folder.
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Back Link -->
+    <a href="/" class="back-btn">← Onboard Another Client</a>
+
+    <div class="page-footer">
+      Powered by AI Workflow Agency &nbsp;·&nbsp; Built with Claude AI
+    </div>
+
+  </div>
+
+</body>
+</html>

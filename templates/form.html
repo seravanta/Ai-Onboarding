@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Onboarding — AI Workflow Agency</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+
+    /* ─────────────────────────────────────────────────────
+       RESET & BASE
+    ───────────────────────────────────────────────────── */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --gold:        #C9A96B;
+      --gold-light:  #E2C47E;
+      --gold-dim:    rgba(201, 169, 107, 0.18);
+      --gold-glow:   rgba(201, 169, 107, 0.10);
+      --gold-border: rgba(201, 169, 107, 0.35);
+
+      --bg:          #0a0a0a;
+      --surface:     #111111;
+      --surface-2:   #161616;
+      --border:      rgba(255, 255, 255, 0.07);
+      --border-mid:  rgba(255, 255, 255, 0.11);
+
+      --text-1: #F0EDE8;
+      --text-2: #888880;
+      --text-3: #484840;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Outfit', -apple-system, sans-serif;
+      background-color: var(--bg);
+      /* Subtle grid texture */
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 72px 72px;
+      min-height: 100vh;
+      color: var(--text-1);
+      padding: 56px 20px 80px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* ─────────────────────────────────────────────────────
+       ANIMATED BACKGROUND ORBS
+    ───────────────────────────────────────────────────── */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      filter: blur(90px);
+      z-index: 0;
+      opacity: 0.55;
+    }
+
+    .orb-1 {
+      width: 700px;
+      height: 700px;
+      top: -240px;
+      left: -260px;
+      background: radial-gradient(circle, rgba(201,169,107,0.09) 0%, transparent 65%);
+      animation: drift1 22s ease-in-out infinite;
+    }
+
+    .orb-2 {
+      width: 500px;
+      height: 500px;
+      bottom: -160px;
+      right: -180px;
+      background: radial-gradient(circle, rgba(201,169,107,0.06) 0%, transparent 65%);
+      animation: drift2 18s ease-in-out infinite;
+    }
+
+    @keyframes drift1 {
+      0%, 100% { transform: translate(0, 0) scale(1);     }
+      33%       { transform: translate(40px, 30px) scale(1.04); }
+      66%       { transform: translate(-20px, 50px) scale(0.97); }
+    }
+
+    @keyframes drift2 {
+      0%, 100% { transform: translate(0, 0) scale(1);      }
+      50%       { transform: translate(-35px, -25px) scale(1.06); }
+    }
+
+    /* ─────────────────────────────────────────────────────
+       LAYOUT
+    ───────────────────────────────────────────────────── */
+    .container {
+      max-width: 660px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ─────────────────────────────────────────────────────
+       PAGE HEADER
+    ───────────────────────────────────────────────────── */
+    .page-header {
+      text-align: center;
+      margin-bottom: 44px;
+    }
+
+    .agency-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+      background: var(--gold-glow);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+    }
+
+    .agency-badge .dot-live {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1;   transform: scale(1);    }
+      50%       { opacity: 0.4; transform: scale(0.75); }
+    }
+
+    .page-header h1 {
+      font-size: 42px;
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.035em;
+      color: var(--text-1);
+      margin-bottom: 14px;
+    }
+
+    .page-header h1 em {
+      font-style: normal;
+      /* Subtle gold shimmer on the accent word */
+      background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-light));
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: textShimmer 4s linear infinite;
+    }
+
+    @keyframes textShimmer {
+      0%   { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    .tagline {
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--text-2);
+      line-height: 1.65;
+      margin-bottom: 24px;
+      max-width: 420px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Trust row */
+    .trust-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px 18px;
+    }
+
+    .trust-item {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-3);
+      letter-spacing: 0.01em;
+    }
+
+    .trust-sep {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--text-3);
+      opacity: 0.4;
+    }
+
+    /* ─────────────────────────────────────────────────────
+       FORM CARD
+    ───────────────────────────────────────────────────── */
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      /* Subtle top highlight */
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,0.03) inset,
+        0 1px 0 rgba(255,255,255,0.06) inset,
+        0 32px 80px rgba(0,0,0,0.5);
+    }
+
+    /* ─────────────────────────────────────────────────────
+       FORM SECTIONS
+    ───────────────────────────────────────────────────── */
+    .form-section {
+      padding: 36px 44px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin-bottom: 26px;
+    }
+
+    .section-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--gold-border);
+      background: var(--gold-glow);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      letter-spacing: 0;
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-1);
+      letter-spacing: 0.01em;
+    }
+
+    .section-title .opt-tag {
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--text-3);
+      margin-left: 6px;
+      letter-spacing: 0;
+    }
+
+    /* ─────────────────────────────────────────────────────
+       FIELDS
+    ───────────────────────────────────────────────────── */
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-2);
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+
+    .req { color: var(--gold); margin-left: 2px; opacity: 0.8; }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    textarea {
+      width: 100%;
+      padding: 11px 15px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-mid);
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 400;
+      font-family: inherit;
+      color: var(--text-1);
+      outline: none;
+      transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: var(--text-3);
+      font-weight: 400;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--gold-border);
+      background: #141414;
+      box-shadow:
+        0 0 0 3px var(--gold-glow),
+        0 0 20px rgba(201,169,107,0.06);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+      line-height: 1.6;
+    }
+
+    /* ─────────────────────────────────────────────────────
+       SERVICES LIST
+    ───────────────────────────────────────────────────── */
+    .services-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .service-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .svc-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+      opacity: 0.8;
+    }
+
+    .svc-dot.dim {
+      background: var(--text-3);
+      opacity: 0.5;
+    }
+
+    /* ─────────────────────────────────────────────────────
+       TONE SELECTOR
+    ───────────────────────────────────────────────────── */
+    .tone-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .tone-option input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .tone-option label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 22px 12px 20px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-mid);
+      border-radius: 14px;
+      cursor: pointer;
+      gap: 7px;
+      transition:
+        border-color 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.15s ease;
+    }
+
+    .tone-option label:hover {
+      border-color: var(--gold-border);
+      background: #141414;
+      transform: translateY(-1px);
+    }
+
+    .tone-option input:checked + label {
+      border-color: var(--gold-border);
+      background: rgba(201,169,107,0.06);
+      box-shadow:
+        0 0 0 1px var(--gold-border),
+        0 0 24px rgba(201,169,107,0.08);
+    }
+
+    .tone-emoji {
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    .tone-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-1);
+      letter-spacing: 0.01em;
+    }
+
+    .tone-desc {
+      font-size: 11px;
+      color: var(--text-3);
+      line-height: 1.45;
+      font-weight: 400;
+    }
+
+    /* ─────────────────────────────────────────────────────
+       CHAR COUNTER
+    ───────────────────────────────────────────────────── */
+    .field-foot {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 6px;
+    }
+
+    .char-count {
+      font-size: 11px;
+      color: var(--text-3);
+    }
+
+    /* ─────────────────────────────────────────────────────
+       SUBMIT SECTION
+    ───────────────────────────────────────────────────── */
+    .submit-wrap {
+      padding: 36px 44px 40px;
+      background: linear-gradient(180deg, transparent 0%, rgba(201,169,107,0.02) 100%);
+      border-top: 1px solid var(--border);
+    }
+
+    .submit-btn {
+      position: relative;
+      width: 100%;
+      padding: 17px 28px;
+      background: linear-gradient(135deg, #BF9A56 0%, #E0C47A 45%, #BF9A56 100%);
+      background-size: 220% 220%;
+      color: #1a1200;
+      border: none;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      transition: transform 0.15s ease, box-shadow 0.25s ease;
+      animation: btnShimmer 4s ease infinite;
+      overflow: visible;
+    }
+
+    @keyframes btnShimmer {
+      0%   { background-position: 0%   50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0%   50%; }
+    }
+
+    /* Glow halo behind the button */
+    .submit-btn::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: 13px;
+      background: inherit;
+      filter: blur(18px);
+      opacity: 0;
+      z-index: -1;
+      transition: opacity 0.3s ease;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(201,169,107,0.22);
+    }
+
+    .submit-btn:hover::before {
+      opacity: 0.55;
+    }
+
+    .submit-btn:active {
+      transform: translateY(0) scale(0.985);
+      box-shadow: 0 2px 12px rgba(201,169,107,0.14);
+    }
+
+    .btn-arrow {
+      font-size: 16px;
+      transition: transform 0.2s ease;
+    }
+
+    .submit-btn:hover .btn-arrow {
+      transform: translateX(3px);
+    }
+
+    .submit-note {
+      text-align: center;
+      margin-top: 13px;
+      font-size: 12px;
+      color: var(--text-3);
+      letter-spacing: 0.01em;
+    }
+
+    /* ─────────────────────────────────────────────────────
+       PAGE FOOTER
+    ───────────────────────────────────────────────────── */
+    .page-footer {
+      text-align: center;
+      margin-top: 32px;
+      font-size: 12px;
+      color: var(--text-3);
+      letter-spacing: 0.03em;
+    }
+
+    .page-footer span {
+      color: var(--gold);
+      opacity: 0.6;
+    }
+
+    /* ─────────────────────────────────────────────────────
+       RESPONSIVE
+    ───────────────────────────────────────────────────── */
+    @media (max-width: 560px) {
+      body { padding: 36px 16px 64px; }
+
+      .page-header h1 { font-size: 30px; }
+      .tagline { font-size: 14px; }
+
+      .form-section { padding: 28px 22px; }
+      .submit-wrap  { padding: 28px 22px 32px; }
+
+      .field-row  { grid-template-columns: 1fr; }
+      .tone-grid  { grid-template-columns: 1fr; }
+
+      .trust-sep { display: none; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Ambient background orbs -->
+  <div class="orb orb-1" aria-hidden="true"></div>
+  <div class="orb orb-2" aria-hidden="true"></div>
+
+  <div class="container">
+
+    <!-- ── Page Header ───────────────────────────────── -->
+    <header class="page-header">
+
+      <div class="agency-badge">
+        <span class="dot-live"></span>
+        AI Workflow Agency
+      </div>
+
+      <h1>Your AI System.<br><em>Built in Minutes.</em></h1>
+
+      <p class="tagline">
+        Setup takes 2 minutes. Your automated lead response<br>
+        system will be ready to use instantly.
+      </p>
+
+      <div class="trust-row">
+        <span class="trust-item">⚡ Instant setup</span>
+        <span class="trust-sep" aria-hidden="true"></span>
+        <span class="trust-item">🔐 Fully private</span>
+        <span class="trust-sep" aria-hidden="true"></span>
+        <span class="trust-item">✦ Production ready</span>
+      </div>
+
+    </header>
+
+    <!-- ── Form Card ─────────────────────────────────── -->
+    <div class="form-card">
+      <form action="/onboard" method="POST" autocomplete="off">
+
+        <!-- 1 · Business Details ──────────────────────── -->
+        <div class="form-section">
+          <div class="section-head">
+            <div class="section-num">1</div>
+            <span class="section-title">Business Details</span>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="business_name">Business Name <span class="req">*</span></label>
+              <input type="text" id="business_name" name="business_name"
+                     placeholder="e.g. Bright Home Services" required>
+            </div>
+            <div class="field">
+              <label for="industry">Industry / Trade Type <span class="req">*</span></label>
+              <input type="text" id="industry" name="industry"
+                     placeholder="e.g. Home Cleaning, Plumbing" required>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2 · Key Services ──────────────────────────── -->
+        <div class="form-section">
+          <div class="section-head">
+            <div class="section-num">2</div>
+            <span class="section-title">Key Services</span>
+          </div>
+          <div class="services-list">
+            <div class="service-row">
+              <div class="svc-dot"></div>
+              <input type="text" name="service_1"
+                     placeholder="e.g. End-of-tenancy deep cleans" required>
+            </div>
+            <div class="service-row">
+              <div class="svc-dot"></div>
+              <input type="text" name="service_2"
+                     placeholder="e.g. Weekly and fortnightly home cleaning" required>
+            </div>
+            <div class="service-row">
+              <div class="svc-dot"></div>
+              <input type="text" name="service_3"
+                     placeholder="e.g. Commercial and office cleaning" required>
+            </div>
+            <div class="service-row">
+              <div class="svc-dot dim"></div>
+              <input type="text" name="service_4"
+                     placeholder="Optional — 4th service">
+            </div>
+            <div class="service-row">
+              <div class="svc-dot dim"></div>
+              <input type="text" name="service_5"
+                     placeholder="Optional — 5th service">
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 · Communication Style ───────────────────── -->
+        <div class="form-section">
+          <div class="section-head">
+            <div class="section-num">3</div>
+            <span class="section-title">Communication Style</span>
+          </div>
+          <div class="tone-grid">
+
+            <div class="tone-option">
+              <input type="radio" id="tone_friendly" name="tone" value="friendly">
+              <label for="tone_friendly">
+                <span class="tone-emoji">😊</span>
+                <span class="tone-name">Friendly</span>
+                <span class="tone-desc">Warm and conversational</span>
+              </label>
+            </div>
+
+            <div class="tone-option">
+              <input type="radio" id="tone_professional" name="tone"
+                     value="professional" checked>
+              <label for="tone_professional">
+                <span class="tone-emoji">💼</span>
+                <span class="tone-name">Professional</span>
+                <span class="tone-desc">Helpful and solution-focused</span>
+              </label>
+            </div>
+
+            <div class="tone-option">
+              <input type="radio" id="tone_formal" name="tone" value="formal">
+              <label for="tone_formal">
+                <span class="tone-emoji">🎩</span>
+                <span class="tone-name">Formal</span>
+                <span class="tone-desc">Polished and authoritative</span>
+              </label>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- 4 · Contact Details ───────────────────────── -->
+        <div class="form-section">
+          <div class="section-head">
+            <div class="section-num">4</div>
+            <span class="section-title">Contact Details</span>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="phone">Phone Number <span class="req">*</span></label>
+              <input type="tel" id="phone" name="phone"
+                     placeholder="e.g. 07700 900123" required>
+            </div>
+            <div class="field">
+              <label for="email">Email Address <span class="req">*</span></label>
+              <input type="email" id="email" name="email"
+                     placeholder="e.g. hello@yourbusiness.com" required>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5 · Offers & Guarantees ───────────────────── -->
+        <div class="form-section" style="border-bottom: none;">
+          <div class="section-head">
+            <div class="section-num">5</div>
+            <span class="section-title">
+              Offers &amp; Guarantees
+              <span class="opt-tag">(optional)</span>
+            </span>
+          </div>
+          <div class="field">
+            <label for="special_offers">Special offers or guarantees to mention in replies</label>
+            <textarea id="special_offers" name="special_offers"
+                      placeholder="e.g. Free no-obligation quote for all new customers. 100% satisfaction guarantee — if you're not happy, we'll return at no extra charge."
+                      maxlength="500"
+                      oninput="updateCount(this)"></textarea>
+            <div class="field-foot">
+              <span class="char-count" id="special_offers_count">0 / 500</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Submit ────────────────────────────────────── -->
+        <div class="submit-wrap">
+          <button type="submit" class="submit-btn">
+            Generate My AI System
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </button>
+          <p class="submit-note">
+            Creates a personalised folder and AI script for this client instantly.
+          </p>
+        </div>
+
+      </form>
+    </div>
+
+    <!-- Footer -->
+    <footer class="page-footer">
+      Powered by AI Workflow Agency &nbsp;<span>·</span>&nbsp; Built with Claude AI
+    </footer>
+
+  </div>
+
+  <script>
+    function updateCount(el) {
+      var n = el.value.length;
+      document.getElementById(el.id + '_count').textContent = n + ' / ' + el.getAttribute('maxlength');
+    }
+  </script>
+
+</body>
+</html>
